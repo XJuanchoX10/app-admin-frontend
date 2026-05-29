@@ -7,7 +7,7 @@ const ProtectedRoute = ({ children }) => {
 
   useEffect(() => {
     const verifyToken = async () => {
-      const token = sessionStorage.getItem("authToken");
+      const token = localStorage.getItem("authToken");
 
       if (!token) {
         setIsAuthenticated(false);

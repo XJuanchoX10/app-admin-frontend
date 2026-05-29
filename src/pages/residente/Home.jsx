@@ -1,6 +1,6 @@
 const Dashboard = () => {
   return (
-    <h3>Hola</h3>
+    <>Hola, residente</>
   );
 };
 

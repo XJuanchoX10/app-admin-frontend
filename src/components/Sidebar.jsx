@@ -1,25 +1,44 @@
-import ListItemDropdown from "./ListItemDropdown";
-import { CalendarIcon } from "@heroicons/react/24/outline";
-import { BeakerIcon } from "@heroicons/react/24/outline";
-import { DocumentIcon } from "@heroicons/react/24/outline";
-import { BuildingOfficeIcon } from "@heroicons/react/24/outline";
-import { CogIcon } from "@heroicons/react/24/outline";
+import { ArrowRightOnRectangleIcon } from "@heroicons/react/24/outline";
 import ListItem from "./ListItem";
 import Divider from "./Divider";
+import { appRoutes } from "../utils/routes";
+
+const logOut = () => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("userRole");
+  window.location.href = "/";
+};
 
 const Sidebar = () => {
-    return (
-        <div className="w-full h-full flex">
-            <ul className="w-full h-fit">
-                <ListItemDropdown text='Citas' Icon={CalendarIcon}/>
-                <ListItemDropdown text='Laboratorios' Icon={BeakerIcon}/>
-                <ListItemDropdown text='Documentos' Icon={DocumentIcon}/>
-                <ListItemDropdown text='Hospitalización' Icon={BuildingOfficeIcon}/>
-                <Divider />
-                <ListItem text='Ajustes' Icon={CogIcon} to='/dashboard/settings'/>
-            </ul>
-        </div>
-    );
-}
+  const userRole = localStorage.getItem("userRole");
+
+  // Buscar las rutas del rol actual
+  const roleRoutes = appRoutes.find((r) => r.role === userRole)?.routes || [];
+  const basePath = appRoutes.find((r) => r.role === userRole)?.layout || "";
+
+  return (
+    <div className="w-full h-full flex">
+      <ul className="w-full h-fit">
+        {roleRoutes.map((item, idx) => (
+          <ListItem
+            key={idx}
+            text={item.name}
+            Icon={item.icon}
+            to={`${basePath}/${item.path}`}
+          />
+        ))}
+
+        <Divider />
+
+        <ListItem
+          text="Salir"
+          Icon={ArrowRightOnRectangleIcon}
+          to="/"
+          onClick={logOut}
+        />
+      </ul>
+    </div>
+  );
+};
 
 export default Sidebar;
